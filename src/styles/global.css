@@ -885,3 +885,24 @@ body.tema-escuro .perfil-cargo {
     max-width: 320px;
   }
 }
+
+main section,
+.pagina-noticia,
+.pagina-vereador {
+  animation: fadeInSpa 0.22s ease-in-out;
+}
+@keyframes fadeInSpa {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--cor-terciaria);
+  outline-offset: 2px;
+}
