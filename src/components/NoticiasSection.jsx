@@ -6,9 +6,7 @@ import StatusCarregamento from './StatusCarregamento.jsx';
 
 export default function NoticiasSection() {
   const [noticias, setNoticias] = useState([]);
-  const [termoBusca, setTermoBusca] = useState(() =>
-    obterSessao('termoBuscaNoticia', '')
-  );
+  const [termoBusca, setTermoBusca] = useState(() => obterSessao('termoBuscaNoticia', ''));
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
 
@@ -47,9 +45,9 @@ export default function NoticiasSection() {
     <section id="noticias">
       <h2>Notícias</h2>
       <p className="descricao-secao">
-        Acompanhe as ações, votações, visitas técnicas e audiências públicas realizadas
-        pela Câmara Municipal. Você pode pesquisar por palavras-chave e clicar em{' '}
-        <strong>Ler mais</strong> para abrir a matéria completa sem recarregar a página.
+        Acompanhe as ações, votações, visitas técnicas e audiências públicas realizadas pela Câmara
+        Municipal. Você pode pesquisar por palavras-chave e clicar em <strong>Ler mais</strong> para
+        abrir a matéria completa sem recarregar a página.
       </p>
       <div className="barra-filtros">
         <input
@@ -80,10 +78,7 @@ export default function NoticiasSection() {
                 <p className="data-noticia">
                   <time dateTime={noticia.iso}>{noticia.data}</time> {noticia.cat}
                 </p>
-                <Link
-                  className="btn-link btn-ler-noticia"
-                  to={`/noticias/${noticia.id}`}
-                >
+                <Link className="btn-link btn-ler-noticia" to={`/noticias/${noticia.id}`}>
                   Ler mais
                 </Link>
               </li>

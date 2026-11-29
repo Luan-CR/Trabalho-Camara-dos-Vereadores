@@ -5,9 +5,7 @@ import StatusCarregamento from './StatusCarregamento.jsx';
 
 export default function SessoesSection() {
   const [sessoes, setSessoes] = useState([]);
-  const [tipoFiltro, setTipoFiltro] = useState(() =>
-    obterSessao('filtroTipoSessao', 'todas')
-  );
+  const [tipoFiltro, setTipoFiltro] = useState(() => obterSessao('filtroTipoSessao', 'todas'));
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
 
@@ -45,10 +43,9 @@ export default function SessoesSection() {
       <h2>Últimas sessões</h2>
       <p className="descricao-secao">
         Consulte o cronograma e o resultado das deliberações em plenário. As{' '}
-        <strong>Sessões Ordinárias</strong> ocorrem semanalmente às quintas-feiras, às 9h,
-        para votação da pauta regular, enquanto as{' '}
-        <strong>Sessões Extraordinárias</strong> são convocadas para matérias de caráter
-        urgente.
+        <strong>Sessões Ordinárias</strong> ocorrem semanalmente às quintas-feiras, às 9h, para
+        votação da pauta regular, enquanto as <strong>Sessões Extraordinárias</strong> são
+        convocadas para matérias de caráter urgente.
       </p>
       <div className="barra-filtros">
         <select id="filtro-sessao" value={tipoFiltro} onChange={handleFiltroChange}>

@@ -10,9 +10,7 @@ export async function requisitarJson(url, options = {}) {
 
     if (!response.ok) {
       const textoErro = await response.text().catch(() => '');
-      throw new Error(
-        `Erro HTTP ${response.status}: ${textoErro || response.statusText}`
-      );
+      throw new Error(`Erro HTTP ${response.status}: ${textoErro || response.statusText}`);
     }
     return await response.json();
   } catch (error) {

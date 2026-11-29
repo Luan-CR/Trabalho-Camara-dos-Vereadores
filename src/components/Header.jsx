@@ -40,19 +40,12 @@ export default function Header({
         />
         <div className="cabecalho-texto">
           <h1>Câmara Municipal de Buriti do Codô</h1>
-          <p id="subtitulo-camara">
-            Trabalhando junto com a população por uma cidade melhor
-          </p>
+          <p id="subtitulo-camara">Trabalhando junto com a população por uma cidade melhor</p>
         </div>
       </div>
 
       <div className="config-container" ref={containerRef}>
-        <button
-          type="button"
-          id="btn-config"
-          className="btn-config"
-          onClick={alternarPainel}
-        >
+        <button type="button" id="btn-config" className="btn-config" onClick={alternarPainel}>
           Configurações
         </button>
 
@@ -63,12 +56,7 @@ export default function Header({
         >
           <div className="item-config">
             <span>Tema:</span>
-            <button
-              type="button"
-              id="btn-tema"
-              className="btn-acao"
-              onClick={onAlternarTema}
-            >
+            <button type="button" id="btn-tema" className="btn-acao" onClick={onAlternarTema}>
               {temaEscuro ? 'Modo Claro' : 'Modo Escuro'}
             </button>
           </div>

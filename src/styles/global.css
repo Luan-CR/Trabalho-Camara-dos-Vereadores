@@ -1,9 +1,9 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 :root {
   --cor-principal: #005637;
   --cor-secudaria: #002496;
-  --cor-terciaria: #FFB612;
+  --cor-terciaria: #ffb612;
   --cinza-claro: #f2f2f2;
   --cinza-borda: #cccccc;
 }
@@ -204,7 +204,9 @@ h2 {
   border-top: 4px solid var(--cor-principal);
   border-radius: 5px;
   padding: 16px;
-  transition: box-shadow 0.2s, border-color 0.2s;
+  transition:
+    box-shadow 0.2s,
+    border-color 0.2s;
 }
 
 .bloco-info.bloco-destaque {
@@ -253,7 +255,9 @@ h2 {
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: box-shadow 0.3s, border-color 0.3s;
+  transition:
+    box-shadow 0.3s,
+    border-color 0.3s;
 }
 
 .card-vereador h3 {

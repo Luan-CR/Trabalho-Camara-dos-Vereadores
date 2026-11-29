@@ -18,8 +18,7 @@ export default function NoticiaDetalhePage() {
     buscarNoticiaPorId(id, controller.signal)
       .then(({ noticia: encontrada, todasNoticias }) => {
         if (!encontrada) {
-          document.title =
-            'Notícia não encontrada - Câmara Municipal de Buriti do Codô';
+          document.title = 'Notícia não encontrada - Câmara Municipal de Buriti do Codô';
           setNoticia(null);
           setOutrasNoticias([]);
           return;

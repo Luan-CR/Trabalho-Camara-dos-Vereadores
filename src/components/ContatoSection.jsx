@@ -42,9 +42,9 @@ export default function ContatoSection() {
     <section id="contato">
       <h2>Contato</h2>
       <p className="descricao-secao">
-        A Câmara Municipal de Buriti do Codô está de portas abertas para atender a
-        população. Confira abaixo o endereço da sede, horários de expediente e os contatos
-        diretos de cada setor administrativo.
+        A Câmara Municipal de Buriti do Codô está de portas abertas para atender a população.
+        Confira abaixo o endereço da sede, horários de expediente e os contatos diretos de cada
+        setor administrativo.
       </p>
       <div className="info-contato">
         <h3>Sede do Poder Legislativo</h3>
@@ -65,17 +65,14 @@ export default function ContatoSection() {
         {dadosContato.setores.map((setor) => (
           <div
             key={setor.id}
-            className={`bloco-info ${
-              setorDestacado === setor.id ? 'bloco-destaque' : ''
-            }`}
+            className={`bloco-info ${setorDestacado === setor.id ? 'bloco-destaque' : ''}`}
             onMouseOver={() => setSetorDestacado(setor.id)}
             onMouseOut={() => setSetorDestacado(null)}
           >
             <h3>{setor.titulo}</h3>
             <p>{setor.descricao}</p>
             <p>
-              <strong>Ramal:</strong> {setor.ramal} | <strong>E-mail:</strong>{' '}
-              {setor.email}
+              <strong>Ramal:</strong> {setor.ramal} | <strong>E-mail:</strong> {setor.email}
             </p>
           </div>
         ))}

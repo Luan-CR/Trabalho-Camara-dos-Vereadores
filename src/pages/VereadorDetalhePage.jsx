@@ -14,8 +14,7 @@ export default function VereadorDetalhePage({ onVereadorConsultado }) {
     buscarVereadorPorId(id, controller.signal)
       .then(({ vereador: encontrado, todosVereadores }) => {
         if (!encontrado) {
-          document.title =
-            'Vereador não encontrado - Câmara Municipal de Buriti do Codô';
+          document.title = 'Vereador não encontrado - Câmara Municipal de Buriti do Codô';
           setVereador(null);
           setOutrosVereadores([]);
           return;
@@ -67,9 +66,7 @@ export default function VereadorDetalhePage({ onVereadorConsultado }) {
           ← Voltar para os vereadores
         </Link>
         <h2>Vereador não encontrado</h2>
-        <p>
-          O parlamentar solicitado não existe ou não faz parte da legislatura atual.
-        </p>
+        <p>O parlamentar solicitado não existe ou não faz parte da legislatura atual.</p>
       </div>
     );
   }
@@ -147,10 +144,7 @@ export default function VereadorDetalhePage({ onVereadorConsultado }) {
                 {outro.partido}
               </p>
               <p className="cargo-vereador">{outro.cargo}</p>
-              <Link
-                className="btn-link btn-pagina"
-                to={`/vereadores/${outro.id}`}
-              >
+              <Link className="btn-link btn-pagina" to={`/vereadores/${outro.id}`}>
                 Ver página
               </Link>
             </article>

@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { buscarDadosCamara } from '../services/api.js';
 import {
@@ -90,9 +89,7 @@ export default function OuvidoriaSection() {
     const mensagemLimpa = mensagem.trim();
 
     if (nomeLimpo.length < 3 || mensagemLimpa.length < 5 || !assunto) {
-      setFeedback(
-        'Por favor, preencha todos os campos corretamente antes de enviar.'
-      );
+      setFeedback('Por favor, preencha todos os campos corretamente antes de enviar.');
       return;
     }
 
@@ -153,9 +150,8 @@ export default function OuvidoriaSection() {
       <h2>Fale Conosco</h2>
 
       <p className="descricao-secao">
-        A Ouvidoria Parlamentar é o canal direto entre o cidadão e a Câmara Municipal.
-        Utilize o formulário abaixo para registrar dúvidas, sugestões de projetos,
-        reclamações ou elogios.
+        A Ouvidoria Parlamentar é o canal direto entre o cidadão e a Câmara Municipal. Utilize o
+        formulário abaixo para registrar dúvidas, sugestões de projetos, reclamações ou elogios.
       </p>
 
       <div className="info-contato">
@@ -170,19 +166,18 @@ export default function OuvidoriaSection() {
         ) : (
           <>
             <p>
-              <strong>1. Registro da Manifestação:</strong> Preencha seus dados
-              corretamente, selecione o assunto e descreva sua mensagem com clareza.
+              <strong>1. Registro da Manifestação:</strong> Preencha seus dados corretamente,
+              selecione o assunto e descreva sua mensagem com clareza.
             </p>
 
             <p>
-              <strong>2. Análise pelo Setor Responsável:</strong> Ao enviar o formulário,
-              sua mensagem é encaminhada diretamente à secretaria ou comissão competente.
+              <strong>2. Análise pelo Setor Responsável:</strong> Ao enviar o formulário, sua
+              mensagem é encaminhada diretamente à secretaria ou comissão competente.
             </p>
 
             <p>
               <strong>3. Prazo de Resposta:</strong> Em conformidade com a Lei de Acesso à
-              Informação, o prazo máximo de resposta pelo e-mail informado é de até 15
-              dias úteis.
+              Informação, o prazo máximo de resposta pelo e-mail informado é de até 15 dias úteis.
             </p>
           </>
         )}

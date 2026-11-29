@@ -50,9 +50,7 @@ export default function SobreSection() {
         {dadosSobre.funcoes.map((funcao) => (
           <div
             key={funcao.id}
-            className={`bloco-info ${
-              blocoDestacado === funcao.id ? 'bloco-destaque' : ''
-            }`}
+            className={`bloco-info ${blocoDestacado === funcao.id ? 'bloco-destaque' : ''}`}
             onMouseOver={() => setBlocoDestacado(funcao.id)}
             onMouseOut={() => setBlocoDestacado(null)}
           >

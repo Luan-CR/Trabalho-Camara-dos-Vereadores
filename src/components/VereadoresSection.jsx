@@ -52,11 +52,9 @@ export default function VereadoresSection({ onVereadorConsultado }) {
   const termoLimpo = termoBusca.toLowerCase().trim();
 
   const vereadoresFiltrados = vereadores.filter((vereador) => {
-    const correspondeNome =
-      vereador.nome.toLowerCase().indexOf(termoLimpo) !== -1;
+    const correspondeNome = vereador.nome.toLowerCase().indexOf(termoLimpo) !== -1;
 
-    const correspondePartido =
-      partidoFiltro === 'todos' || vereador.partido === partidoFiltro;
+    const correspondePartido = partidoFiltro === 'todos' || vereador.partido === partidoFiltro;
 
     return correspondeNome && correspondePartido;
   });
@@ -66,11 +64,11 @@ export default function VereadoresSection({ onVereadorConsultado }) {
       <h2>Vereadores</h2>
 
       <p className="descricao-secao">
-        Conheça os parlamentares que compõem a atual legislatura (2025–2028) da Câmara
-        Municipal de Buriti do Codô. Utilize a busca abaixo para filtrar por nome ou
-        partido e clique em <strong>Ver detalhes</strong> para consultar a biografia,
-        comissões, gabinete e projetos de lei de cada vereador. Use{' '}
-        <strong>Ver página</strong> para abrir o perfil completo do parlamentar.
+        Conheça os parlamentares que compõem a atual legislatura (2025–2028) da Câmara Municipal de
+        Buriti do Codô. Utilize a busca abaixo para filtrar por nome ou partido e clique em{' '}
+        <strong>Ver detalhes</strong> para consultar a biografia, comissões, gabinete e projetos de
+        lei de cada vereador. Use <strong>Ver página</strong> para abrir o perfil completo do
+        parlamentar.
       </p>
 
       <div className="barra-filtros">
@@ -151,10 +149,7 @@ export default function VereadoresSection({ onVereadorConsultado }) {
                     {ativo ? 'Fechar detalhes' : 'Ver detalhes'}
                   </button>
 
-                  <Link
-                    className="btn-link btn-pagina"
-                    to={`/vereadores/${vereador.id}`}
-                  >
+                  <Link className="btn-link btn-pagina" to={`/vereadores/${vereador.id}`}>
                     Ver página
                   </Link>
                 </article>
@@ -165,8 +160,7 @@ export default function VereadoresSection({ onVereadorConsultado }) {
           {vereadorAberto && (
             <div id="painel-vereador" className="painel-detalhes">
               <h3>
-                {vereadorAberto.nome} — {vereadorAberto.cargo} (Partido{' '}
-                {vereadorAberto.partido})
+                {vereadorAberto.nome} — {vereadorAberto.cargo} (Partido {vereadorAberto.partido})
               </h3>
 
               <p>{vereadorAberto.biografia}</p>
@@ -185,10 +179,7 @@ export default function VereadoresSection({ onVereadorConsultado }) {
                 ))}
               </ul>
 
-              <Link
-                className="btn-link"
-                to={`/vereadores/${vereadorAberto.id}`}
-              >
+              <Link className="btn-link" to={`/vereadores/${vereadorAberto.id}`}>
                 Ver página completa de {vereadorAberto.nome}
               </Link>
             </div>
@@ -198,11 +189,10 @@ export default function VereadoresSection({ onVereadorConsultado }) {
             <h3>O Papel da Mesa Diretora</h3>
 
             <p>
-              A Mesa Diretora é responsável pela direção dos trabalhos legislativos e
-              pelos serviços administrativos da Câmara. Composta pelo Presidente,
-              Vice-Presidente, 1º Secretário e 2º Secretário, ela coordena a pauta das
-              sessões plenárias, promulga resoluções e assegura o regular funcionamento da
-              Casa.
+              A Mesa Diretora é responsável pela direção dos trabalhos legislativos e pelos serviços
+              administrativos da Câmara. Composta pelo Presidente, Vice-Presidente, 1º Secretário e
+              2º Secretário, ela coordena a pauta das sessões plenárias, promulga resoluções e
+              assegura o regular funcionamento da Casa.
             </p>
           </div>
         </>
