@@ -126,3 +126,17 @@ Portal da Câmara Municipal de Buriti do Codô — Views Dinâmicas SPA e Integr
 - Adição da busca em tempo real por nome, seletor de partido político (SI, TI, HTML, CSS), contador dinâmico e botão "Limpar filtros" em VereadoresSection.jsx.
 - Implementação do componente OuvidoriaSection.jsx com autopreenchimento via os 5 cookies HTTP, contador de caracteres em tempo real (0 / 300), validação no envio, classificação via switch, confirmação com parâmetros rest, listagem e exclusão individual de protocolos enviados.
 - Atualização do arquivo CHANGELOG.txt documentando a Entrega Parcial 2 do Trabalho 03.
+
+------------------------------------------------------------------------
+
+CHANGELOG - TRABALHO 03 (ENTREGA FINAL - 01/12/2026)
+Portal da Câmara Municipal de Buriti do Codô — Refinamentos Finais, Qualidade e Documentação
+1. Padronização com ESLint/Prettier e Tratamento de Rota 404 na SPA (Luan Cristian - Commit 17):
+- Aplicação das regras de análise estática do ESLint e formatação automática do Prettier em todos os módulos JSX/JS/CSS, adição do script "check" no package.json e inclusão da rota coringa (*) de Página Não Encontrada (404) em App.jsx.
+2. Suporte a Query Parameters e Promise Chaining no Serviço Fetch API (Gustavo Antonio - Commit 18):
+- Aprimoramento de src/services/api.js com a função buscarRecursosComFiltro() demonstrando o uso de URLSearchParams (?filtro=valor&ordenacao=campo) e encadeamento explícito de Promises (.then().catch()) em conformidade com as Aulas 16 e 17.
+3. Refinamento Visual com Tailwind CSS, Transições SPA e Acessibilidade (Rian Leal - Commit 19):
+- Adição de animação suave de transição entre views da SPA (fadeInSpa), aprimoramento do foco visível por teclado (:focus-visible) e revisão de responsividade e contraste do Modo Escuro em src/styles/global.css.
+4. Documentação de Execução no README.md e Fechamento do CHANGELOG (Nilson Bruno - Commit 20):
+- Criação do arquivo README.md detalhando as ferramentas e versões, árvore de diretórios e instruções passo a passo para instalação (npm install), execução (npm run dev), build e linting.
+- Atualização final do arquivo CHANGELOG.txt.
