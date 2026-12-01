@@ -1,15 +1,18 @@
+// Página dinâmica de leitura individual de notícia (rota /noticias/:id).
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { buscarNoticiaPorId } from '../services/api.js';
 import { incrementarNoticiasMarcadas } from '../utils/storage.js';
 
 export default function NoticiaDetalhePage() {
+  // Captura o parâmetro :id da URL via React Router DOM.
   const { id } = useParams();
   const [noticia, setNoticia] = useState(null);
   const [outrasNoticias, setOutrasNoticias] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
 
+  // Busca a notícia pelo ID sempre que o parâmetro da URL mudar e cancela se sair antes.
   useEffect(() => {
     const controller = new AbortController();
     setCarregando(true);
@@ -18,16 +21,19 @@ export default function NoticiaDetalhePage() {
     buscarNoticiaPorId(id, controller.signal)
       .then(({ noticia: encontrada, todasNoticias }) => {
         if (!encontrada) {
-          document.title = 'Notícia não encontrada - Câmara Municipal de Buriti do Codô';
+          document.title =
+            'Notícia não encontrada - Câmara Municipal de Buriti do Codô';
           setNoticia(null);
           setOutrasNoticias([]);
           return;
         }
 
+        // Atualiza o título da aba e incrementa o contador de leituras no sessionStorage.
         document.title = `${encontrada.titulo} - Câmara Municipal de Buriti do Codô`;
         incrementarNoticiasMarcadas();
         setNoticia(encontrada);
 
+        // Seleciona até 3 outras notícias ignorando a matéria atual (continue).
         const sugestoes = [];
         for (const outra of todasNoticias) {
           if (outra.id === encontrada.id || sugestoes.length >= 3) continue;
@@ -81,6 +87,7 @@ export default function NoticiaDetalhePage() {
 
   return (
     <div id="conteudo-noticia">
+      {/* Artigo principal com categoria, título, data semântica (<time>) e detalhamento. */}
       <article className="pagina-noticia">
         <Link to="/noticias" className="link-voltar">
           ← Voltar para as notícias
@@ -95,6 +102,7 @@ export default function NoticiaDetalhePage() {
         <p>{noticia.detalhe}</p>
       </article>
 
+      {/* Seção de sugestões para continuar navegando entre matérias na SPA. */}
       <section className="outras-noticias">
         <h2>Outras notícias</h2>
         <ul className="lista-noticias">

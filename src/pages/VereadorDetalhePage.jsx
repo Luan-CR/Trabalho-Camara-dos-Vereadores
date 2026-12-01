@@ -1,12 +1,17 @@
+// Página dinâmica de perfil parlamentar completo (rota /vereadores/:id).
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { buscarVereadorPorId } from '../services/api.js';
+
 export default function VereadorDetalhePage({ onVereadorConsultado }) {
+  // Obtém o identificador do vereador diretamente da rota dinâmica.
   const { id } = useParams();
   const [vereador, setVereador] = useState(null);
   const [outrosVereadores, setOutrosVereadores] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
+
+  // Busca os dados do vereador pelo ID, atualiza o rodapé e monta a lista dos demais.
   useEffect(() => {
     const controller = new AbortController();
     setCarregando(true);
@@ -14,16 +19,19 @@ export default function VereadorDetalhePage({ onVereadorConsultado }) {
     buscarVereadorPorId(id, controller.signal)
       .then(({ vereador: encontrado, todosVereadores }) => {
         if (!encontrado) {
-          document.title = 'Vereador não encontrado - Câmara Municipal de Buriti do Codô';
+          document.title =
+            'Vereador não encontrado - Câmara Municipal de Buriti do Codô';
           setVereador(null);
           setOutrosVereadores([]);
           return;
         }
         document.title = `${encontrado.nome} - Vereador - Câmara Municipal de Buriti do Codô`;
         setVereador(encontrado);
+        // Notifica App.jsx para registrar o parlamentar no localStorage e no Footer.
         if (onVereadorConsultado) {
           onVereadorConsultado(encontrado.nome);
         }
+        // Monta a grade "Outros vereadores" pulando o parlamentar já exibido na tela.
         const demais = [];
         for (const outro of todosVereadores) {
           if (outro.id === encontrado.id) continue;
@@ -41,6 +49,7 @@ export default function VereadorDetalhePage({ onVereadorConsultado }) {
       });
     return () => controller.abort();
   }, [id, onVereadorConsultado]);
+
   if (carregando) {
     return (
       <div id="conteudo-vereador">
@@ -48,6 +57,7 @@ export default function VereadorDetalhePage({ onVereadorConsultado }) {
       </div>
     );
   }
+
   if (erro) {
     return (
       <div id="conteudo-vereador">
@@ -59,6 +69,7 @@ export default function VereadorDetalhePage({ onVereadorConsultado }) {
       </div>
     );
   }
+
   if (!vereador) {
     return (
       <div id="conteudo-vereador">
@@ -66,11 +77,16 @@ export default function VereadorDetalhePage({ onVereadorConsultado }) {
           ← Voltar para os vereadores
         </Link>
         <h2>Vereador não encontrado</h2>
-        <p>O parlamentar solicitado não existe ou não faz parte da legislatura atual.</p>
+        <p>
+          O parlamentar solicitado não existe ou não faz parte da legislatura atual.
+        </p>
       </div>
     );
   }
+
+  // Separa sala do gabinete e e-mail institucional armazenados na mesma string.
   const partesGabinete = vereador.gabinete.split(' | ');
+
   return (
     <div id="conteudo-vereador">
       <section className="pagina-vereador">
@@ -128,6 +144,8 @@ export default function VereadorDetalhePage({ onVereadorConsultado }) {
           </ul>
         </div>
       </section>
+
+      {/* Grade de acesso rápido aos demais parlamentares da legislatura. */}
       <section className="outros-vereadores">
         <h2>Outros vereadores</h2>
         <div className="lista-vereadores">
@@ -144,7 +162,10 @@ export default function VereadorDetalhePage({ onVereadorConsultado }) {
                 {outro.partido}
               </p>
               <p className="cargo-vereador">{outro.cargo}</p>
-              <Link className="btn-link btn-pagina" to={`/vereadores/${outro.id}`}>
+              <Link
+                className="btn-link btn-pagina"
+                to={`/vereadores/${outro.id}`}
+              >
                 Ver página
               </Link>
             </article>

@@ -1,3 +1,4 @@
+// Seção da Ouvidoria Parlamentar: formulário validado, Cookies HTTP e protocolos na sessão.
 import { useState, useEffect } from 'react';
 import { buscarDadosCamara } from '../services/api.js';
 import {
@@ -7,6 +8,7 @@ import {
   salvarProtocolosSessao,
 } from '../utils/storage.js';
 
+// Formata a mensagem de confirmação concatenando parâmetros variáveis via rest (...partes).
 function formatarConfirmacaoEnvio(saudacao, ...partes) {
   let texto = saudacao;
 
@@ -17,6 +19,7 @@ function formatarConfirmacaoEnvio(saudacao, ...partes) {
   return texto;
 }
 
+// Converte o valor do select em rótulo legível usando switch.
 function obterRotuloAssunto(valorAssunto) {
   let rotulo = 'Outro';
 
@@ -48,8 +51,10 @@ export default function OuvidoriaSection() {
   const [assunto, setAssunto] = useState('');
   const [mensagem, setMensagem] = useState('');
   const [feedback, setFeedback] = useState('');
+  // Carrega os protocolos já enviados nesta aba a partir do sessionStorage.
   const [protocolos, setProtocolos] = useState(() => obterProtocolosSessao());
 
+  // Inicializa os 5 cookies (autopreenchimento) e busca as etapas da Ouvidoria via Fetch API.
   useEffect(() => {
     const cookiesIniciais = inicializarCookiesOuvidoria();
 
@@ -73,6 +78,7 @@ export default function OuvidoriaSection() {
     return () => controller.abort();
   }, []);
 
+  // Limpa os campos do formulário e a mensagem de feedback na tela.
   const limparCampos = () => {
     setNome('');
     setEmail('');
@@ -81,6 +87,7 @@ export default function OuvidoriaSection() {
     setFeedback('');
   };
 
+  // Valida os campos, grava os cookies HTTP e cria um novo cartão de protocolo na sessão.
   const handleSubmit = (event) => {
     event.preventDefault();
 
@@ -89,7 +96,9 @@ export default function OuvidoriaSection() {
     const mensagemLimpa = mensagem.trim();
 
     if (nomeLimpo.length < 3 || mensagemLimpa.length < 5 || !assunto) {
-      setFeedback('Por favor, preencha todos os campos corretamente antes de enviar.');
+      setFeedback(
+        'Por favor, preencha todos os campos corretamente antes de enviar.'
+      );
       return;
     }
 
@@ -112,6 +121,7 @@ export default function OuvidoriaSection() {
 
     const linhasFormatadas = [];
 
+    // Percorre as propriedades do objeto camposMensagem com for...in para montar o cartão.
     for (const chave in camposMensagem) {
       linhasFormatadas.push({ rotulo: chave, valor: camposMensagem[chave] });
     }
@@ -138,6 +148,7 @@ export default function OuvidoriaSection() {
     setMensagem('');
   };
 
+  // Remove um protocolo específico pelo ID e atualiza o sessionStorage.
   const removerProtocolo = (idParaRemover) => {
     const atualizados = protocolos.filter((item) => item.id !== idParaRemover);
 
@@ -150,10 +161,12 @@ export default function OuvidoriaSection() {
       <h2>Fale Conosco</h2>
 
       <p className="descricao-secao">
-        A Ouvidoria Parlamentar é o canal direto entre o cidadão e a Câmara Municipal. Utilize o
-        formulário abaixo para registrar dúvidas, sugestões de projetos, reclamações ou elogios.
+        A Ouvidoria Parlamentar é o canal direto entre o cidadão e a Câmara Municipal.
+        Utilize o formulário abaixo para registrar dúvidas, sugestões de projetos,
+        reclamações ou elogios.
       </p>
 
+      {/* Exibe as etapas vindas do JSON ou o conteúdo padrão de contingência. */}
       <div className="info-contato">
         <h3>Como funciona o atendimento da Ouvidoria?</h3>
 
@@ -166,23 +179,25 @@ export default function OuvidoriaSection() {
         ) : (
           <>
             <p>
-              <strong>1. Registro da Manifestação:</strong> Preencha seus dados corretamente,
-              selecione o assunto e descreva sua mensagem com clareza.
+              <strong>1. Registro da Manifestação:</strong> Preencha seus dados
+              corretamente, selecione o assunto e descreva sua mensagem com clareza.
             </p>
 
             <p>
-              <strong>2. Análise pelo Setor Responsável:</strong> Ao enviar o formulário, sua
-              mensagem é encaminhada diretamente à secretaria ou comissão competente.
+              <strong>2. Análise pelo Setor Responsável:</strong> Ao enviar o formulário,
+              sua mensagem é encaminhada diretamente à secretaria ou comissão competente.
             </p>
 
             <p>
               <strong>3. Prazo de Resposta:</strong> Em conformidade com a Lei de Acesso à
-              Informação, o prazo máximo de resposta pelo e-mail informado é de até 15 dias úteis.
+              Informação, o prazo máximo de resposta pelo e-mail informado é de até 15
+              dias úteis.
             </p>
           </>
         )}
       </div>
 
+      {/* Formulário controlado com fieldset, labels acessíveis e contador de 300 caracteres. */}
       <form id="form-ouvidoria" onSubmit={handleSubmit}>
         <fieldset>
           <legend>Ouvidoria da Câmara</legend>
@@ -268,6 +283,7 @@ export default function OuvidoriaSection() {
         </fieldset>
       </form>
 
+      {/* Painel de protocolos enviados na sessão com opção de exclusão individual. */}
       <div
         id="painel-protocolos"
         className={`painel-detalhes ${protocolos.length === 0 ? 'oculto' : ''}`}

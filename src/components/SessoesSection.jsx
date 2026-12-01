@@ -1,3 +1,4 @@
+// Seção de Sessões Plenárias: carrega /data/sessoes.json e filtra por tipo via sessionStorage.
 import { useState, useEffect } from 'react';
 import { buscarSessoes } from '../services/api.js';
 import { obterSessao, salvarSessao } from '../utils/storage.js';
@@ -5,10 +6,14 @@ import StatusCarregamento from './StatusCarregamento.jsx';
 
 export default function SessoesSection() {
   const [sessoes, setSessoes] = useState([]);
-  const [tipoFiltro, setTipoFiltro] = useState(() => obterSessao('filtroTipoSessao', 'todas'));
+  // Inicializa o filtro recuperando a última opção selecionada na aba atual.
+  const [tipoFiltro, setTipoFiltro] = useState(() =>
+    obterSessao('filtroTipoSessao', 'todas')
+  );
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
 
+  // Busca as sessões plenárias via Fetch API e cancela a requisição ao desmontar.
   useEffect(() => {
     const controller = new AbortController();
     setCarregando(true);
@@ -27,12 +32,14 @@ export default function SessoesSection() {
     return () => controller.abort();
   }, []);
 
+  // Atualiza o filtro no estado e persiste a escolha em filtroTipoSessao no sessionStorage.
   const handleFiltroChange = (event) => {
     const novoTipo = event.target.value;
     setTipoFiltro(novoTipo);
     salvarSessao('filtroTipoSessao', novoTipo);
   };
 
+  // Filtra as sessões entre Todas, Ordinária ou Extraordinária antes de montar a tabela.
   const sessoesFiltradas = sessoes.filter((sessao) => {
     if (tipoFiltro === 'todas') return true;
     return sessao.tipo === tipoFiltro;
@@ -43,9 +50,10 @@ export default function SessoesSection() {
       <h2>Últimas sessões</h2>
       <p className="descricao-secao">
         Consulte o cronograma e o resultado das deliberações em plenário. As{' '}
-        <strong>Sessões Ordinárias</strong> ocorrem semanalmente às quintas-feiras, às 9h, para
-        votação da pauta regular, enquanto as <strong>Sessões Extraordinárias</strong> são
-        convocadas para matérias de caráter urgente.
+        <strong>Sessões Ordinárias</strong> ocorrem semanalmente às quintas-feiras, às 9h,
+        para votação da pauta regular, enquanto as{' '}
+        <strong>Sessões Extraordinárias</strong> são convocadas para matérias de caráter
+        urgente.
       </p>
       <div className="barra-filtros">
         <select id="filtro-sessao" value={tipoFiltro} onChange={handleFiltroChange}>
@@ -64,6 +72,7 @@ export default function SessoesSection() {
           <p id="contador-sessoes" className="contador-resultados">
             Exibindo {sessoesFiltradas.length} de {sessoes.length} sessões plenárias.
           </p>
+          {/* Tabela semântica com scope="col" para acessibilidade de leitores de tela. */}
           <div className="tabela-container">
             <table>
               <thead>

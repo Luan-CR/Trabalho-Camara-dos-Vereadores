@@ -1,3 +1,4 @@
+// Seção de Vereadores: consome /data/vereadores.json com filtros combinados e painel rápido.
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { buscarVereadores } from '../services/api.js';
@@ -7,10 +8,12 @@ export default function VereadoresSection({ onVereadorConsultado }) {
   const [vereadores, setVereadores] = useState([]);
   const [termoBusca, setTermoBusca] = useState('');
   const [partidoFiltro, setPartidoFiltro] = useState('todos');
+  // Guarda o vereador selecionado no painel expansível abaixo da grade de cartões.
   const [vereadorAberto, setVereadorAberto] = useState(null);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
 
+  // Carrega a lista de parlamentares via Fetch API e aborta a requisição ao desmontar.
   useEffect(() => {
     const controller = new AbortController();
     setCarregando(true);
@@ -31,11 +34,13 @@ export default function VereadoresSection({ onVereadorConsultado }) {
     return () => controller.abort();
   }, []);
 
+  // Restaura simultaneamente a busca por nome e o seletor de partido.
   const limparFiltros = () => {
     setTermoBusca('');
     setPartidoFiltro('todos');
   };
 
+  // Abre ou fecha o painel rápido de detalhes e notifica App.jsx para atualizar o rodapé.
   const alternarDetalhes = (vereador) => {
     if (vereadorAberto && vereadorAberto.id === vereador.id) {
       setVereadorAberto(null);
@@ -49,12 +54,15 @@ export default function VereadoresSection({ onVereadorConsultado }) {
     }
   };
 
+  // Aplica filtragem combinada em tempo real por nome e partido político.
   const termoLimpo = termoBusca.toLowerCase().trim();
 
   const vereadoresFiltrados = vereadores.filter((vereador) => {
-    const correspondeNome = vereador.nome.toLowerCase().indexOf(termoLimpo) !== -1;
+    const correspondeNome =
+      vereador.nome.toLowerCase().indexOf(termoLimpo) !== -1;
 
-    const correspondePartido = partidoFiltro === 'todos' || vereador.partido === partidoFiltro;
+    const correspondePartido =
+      partidoFiltro === 'todos' || vereador.partido === partidoFiltro;
 
     return correspondeNome && correspondePartido;
   });
@@ -64,13 +72,14 @@ export default function VereadoresSection({ onVereadorConsultado }) {
       <h2>Vereadores</h2>
 
       <p className="descricao-secao">
-        Conheça os parlamentares que compõem a atual legislatura (2025–2028) da Câmara Municipal de
-        Buriti do Codô. Utilize a busca abaixo para filtrar por nome ou partido e clique em{' '}
-        <strong>Ver detalhes</strong> para consultar a biografia, comissões, gabinete e projetos de
-        lei de cada vereador. Use <strong>Ver página</strong> para abrir o perfil completo do
-        parlamentar.
+        Conheça os parlamentares que compõem a atual legislatura (2025–2028) da Câmara
+        Municipal de Buriti do Codô. Utilize a busca abaixo para filtrar por nome ou
+        partido e clique em <strong>Ver detalhes</strong> para consultar a biografia,
+        comissões, gabinete e projetos de lei de cada vereador. Use{' '}
+        <strong>Ver página</strong> para abrir o perfil completo do parlamentar.
       </p>
 
+      {/* Barra de filtros combinados: busca textual, seletor de partido e botão de limpeza. */}
       <div className="barra-filtros">
         <input
           type="text"
@@ -149,7 +158,11 @@ export default function VereadoresSection({ onVereadorConsultado }) {
                     {ativo ? 'Fechar detalhes' : 'Ver detalhes'}
                   </button>
 
-                  <Link className="btn-link btn-pagina" to={`/vereadores/${vereador.id}`}>
+                  {/* Link SPA para a view de perfil completo na rota dinâmica /vereadores/:id. */}
+                  <Link
+                    className="btn-link btn-pagina"
+                    to={`/vereadores/${vereador.id}`}
+                  >
                     Ver página
                   </Link>
                 </article>
@@ -157,10 +170,12 @@ export default function VereadoresSection({ onVereadorConsultado }) {
             })}
           </div>
 
+          {/* Painel expansível exibido abaixo dos cards quando um vereador é selecionado. */}
           {vereadorAberto && (
             <div id="painel-vereador" className="painel-detalhes">
               <h3>
-                {vereadorAberto.nome} — {vereadorAberto.cargo} (Partido {vereadorAberto.partido})
+                {vereadorAberto.nome} — {vereadorAberto.cargo} (Partido{' '}
+                {vereadorAberto.partido})
               </h3>
 
               <p>{vereadorAberto.biografia}</p>
@@ -179,7 +194,10 @@ export default function VereadoresSection({ onVereadorConsultado }) {
                 ))}
               </ul>
 
-              <Link className="btn-link" to={`/vereadores/${vereadorAberto.id}`}>
+              <Link
+                className="btn-link"
+                to={`/vereadores/${vereadorAberto.id}`}
+              >
                 Ver página completa de {vereadorAberto.nome}
               </Link>
             </div>
@@ -189,10 +207,11 @@ export default function VereadoresSection({ onVereadorConsultado }) {
             <h3>O Papel da Mesa Diretora</h3>
 
             <p>
-              A Mesa Diretora é responsável pela direção dos trabalhos legislativos e pelos serviços
-              administrativos da Câmara. Composta pelo Presidente, Vice-Presidente, 1º Secretário e
-              2º Secretário, ela coordena a pauta das sessões plenárias, promulga resoluções e
-              assegura o regular funcionamento da Casa.
+              A Mesa Diretora é responsável pela direção dos trabalhos legislativos e
+              pelos serviços administrativos da Câmara. Composta pelo Presidente,
+              Vice-Presidente, 1º Secretário e 2º Secretário, ela coordena a pauta das
+              sessões plenárias, promulga resoluções e assegura o regular funcionamento da
+              Casa.
             </p>
           </div>
         </>
