@@ -32,24 +32,29 @@ function PaginaNaoEncontrada() {
   );
 }
 
+// Cache por carregamento para evitar contagem dupla de visitas no StrictMode em dev.
+let prefsIniciaisCache = null;
+
 export default function App() {
   // Estados globais elevados para sincronizar Header, seções e Footer.
-  const [temaEscuro, setTemaEscuro] = useState(false);
-  const [tamanhoFonte, setTamanhoFonte] = useState(16);
+  const [temaEscuro, setTemaEscuro] = useState(() => obterLocal('temaEscuro', 'nao') === 'sim');
+  const [tamanhoFonte, setTamanhoFonte] = useState(() => Number(obterLocal('tamanhoFonte', '16')));
   const [totalVisitas, setTotalVisitas] = useState(1);
   const [ultimoAcesso, setUltimoAcesso] = useState('');
   const [ultimoVereadorConsultado, setUltimoVereadorConsultado] = useState('Nenhum');
   const location = useLocation();
 
-  // Carrega preferências do localStorage e inicializa chaves da sessão apenas na montagem inicial.
+  // Carrega preferências do localStorage e inicializa chaves da sessão uma vez por carregamento.
   useEffect(() => {
-    const prefs = inicializarPreferenciasLocais();
-    setTemaEscuro(prefs.temaEscuro);
-    setTamanhoFonte(prefs.tamanhoFonte);
-    setTotalVisitas(prefs.totalVisitas);
-    setUltimoAcesso(prefs.ultimoAcesso);
-    setUltimoVereadorConsultado(prefs.ultimoVereadorConsultado);
-    inicializarDadosSessao();
+    if (!prefsIniciaisCache) {
+      prefsIniciaisCache = inicializarPreferenciasLocais();
+      inicializarDadosSessao();
+    }
+    setTemaEscuro(prefsIniciaisCache.temaEscuro);
+    setTamanhoFonte(prefsIniciaisCache.tamanhoFonte);
+    setTotalVisitas(prefsIniciaisCache.totalVisitas);
+    setUltimoAcesso(prefsIniciaisCache.ultimoAcesso);
+    setUltimoVereadorConsultado(prefsIniciaisCache.ultimoVereadorConsultado);
   }, []);
 
   // Aplica rolagem suave ao topo e restaura o título padrão fora das páginas de detalhe.
