@@ -138,7 +138,7 @@ export function obterProtocolosSessao() {
   try {
     const bruto = sessionStorage.getItem('protocolosOuvidoriaSessao');
     return bruto ? JSON.parse(bruto) : [];
-  } catch (_erro) {
+  } catch {
     return [];
   }
 }
@@ -147,7 +147,7 @@ export function obterProtocolosSessao() {
 export function salvarProtocolosSessao(lista) {
   try {
     sessionStorage.setItem('protocolosOuvidoriaSessao', JSON.stringify(lista));
-  } catch (_erro) {
+  } catch {
     // Ignora falha de cota
   }
 }
