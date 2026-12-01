@@ -1,5 +1,7 @@
+/* Importação do Tailwind CSS v4 integrado ao Vite. */
 @import 'tailwindcss';
 
+/* Variáveis globais da identidade visual da Câmara. */
 :root {
   --cor-principal: #005637;
   --cor-secudaria: #002496;
@@ -8,6 +10,7 @@
   --cinza-borda: #cccccc;
 }
 
+/* Reset básico com border-box para incluir padding e bordas na largura total. */
 * {
   margin: 0;
   padding: 0;
@@ -21,6 +24,7 @@ body {
   background-color: #ffffff;
 }
 
+/* Link oculto fora da tela que fica visível ao receber foco do teclado (acessibilidade). */
 .pular-conteudo {
   position: absolute;
   top: -100px;
@@ -37,6 +41,7 @@ body {
   top: 0;
 }
 
+/* Cabeçalho institucional com imagem panorâmica de fundo que usa de public/Imagens. */
 header {
   background-image: url('/Imagens/Pedra_Furada_Picos_Piaui_3.JPG');
   background-size: cover;
@@ -82,12 +87,14 @@ header p {
   font-size: 0.9rem;
 }
 
+/* Estrutura principal em Flexbox dividindo barra lateral (Sidebar) e conteúdo (main). */
 .pagina-container {
   display: flex;
   align-items: flex-start;
   min-height: calc(100vh - 80px);
 }
 
+/* Barra lateral fixa (sticky) durante a rolagem da página. */
 .sidebar {
   width: 180px;
   min-width: 180px;
@@ -116,6 +123,7 @@ header p {
   background-color: rgba(255, 255, 255, 0.2);
 }
 
+/* Estado recolhido da barra lateral que oculta o título e os links de navegação. */
 .sidebar.sidebar-recolhida {
   width: 110px;
   min-width: 110px;
@@ -190,6 +198,7 @@ h2 {
   margin-bottom: 18px;
 }
 
+/* Grade responsiva em CSS Grid para blocos informativos e cartões de vereadores. */
 .grade-informativa {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -453,6 +462,7 @@ footer {
   font-size: 0.9rem;
 }
 
+/* Painel suspenso de configurações de acessibilidade no cabeçalho. */
 .config-container {
   position: absolute;
   top: 20px;
@@ -758,6 +768,7 @@ footer {
   margin-bottom: 8px;
 }
 
+/* Regras de contraste do Modo Escuro ativadas pela classe body.tema-escuro. */
 body.tema-escuro {
   background-color: #1e1e1e;
   color: #f0f0f0;
@@ -805,12 +816,14 @@ body.tema-escuro .perfil-cargo {
   color: var(--cor-terciaria);
 }
 
+/* Breakpoint para tablets e telas médias (até 768px). */
 @media (max-width: 768px) {
   header h1 {
     font-size: 1.3rem;
   }
 
-  .config-container {
+  /* Painel suspenso de configurações de acessibilidade no cabeçalho. */
+.config-container {
     position: static;
     margin-top: 12px;
     display: inline-block;
@@ -826,6 +839,7 @@ body.tema-escuro .perfil-cargo {
   }
 }
 
+/* Breakpoint para celulares (até 600px): empilha a sidebar sobre o conteúdo principal. */
 @media (max-width: 600px) {
   .pagina-container {
     flex-direction: column;
@@ -838,7 +852,8 @@ body.tema-escuro .perfil-cargo {
     padding: 10px 0;
   }
 
-  .sidebar.sidebar-recolhida {
+  /* Estado recolhido da barra lateral que oculta o título e os links de navegação. */
+.sidebar.sidebar-recolhida {
     width: 100%;
   }
 
@@ -886,6 +901,7 @@ body.tema-escuro .perfil-cargo {
   }
 }
 
+/* Animação suave de entrada ao trocar de rota ou seção na SPA. */
 main section,
 .pagina-noticia,
 .pagina-vereador {
@@ -901,6 +917,7 @@ main section,
     transform: translateY(0);
   }
 }
+/* Destaque visível ao navegar com a tecla Tab para reforçar a acessibilidade. */
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--cor-terciaria);
