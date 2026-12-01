@@ -1,3 +1,4 @@
+// Cabeçalho institucional com brasão e painel suspenso de configurações de acessibilidade.
 import { useState, useEffect, useRef } from 'react';
 
 export default function Header({
@@ -7,25 +8,30 @@ export default function Header({
   onAlterarFonte,
   onRestaurarPadrao,
 }) {
+  // Controla se o menu suspenso de acessibilidade está aberto ou oculto.
   const [painelAberto, setPainelAberto] = useState(false);
   const containerRef = useRef(null);
 
+  // Registra um ouvinte global de clique no document para fechar o painel ao clicar fora dele.
   useEffect(() => {
     const fecharAoClicarFora = () => {
       setPainelAberto(false);
     };
 
     document.addEventListener('click', fecharAoClicarFora);
+    // Remove o ouvinte ao desmontar o componente para evitar vazamento de memória.
     return () => {
       document.removeEventListener('click', fecharAoClicarFora);
     };
   }, []);
 
+  // Alterna o painel e usa stopPropagation para o clique não fechar o menu imediatamente.
   const alternarPainel = (event) => {
     event.stopPropagation();
     setPainelAberto((anterior) => !anterior);
   };
 
+  // Impede que cliques dentro do painel se propaguem até o document e fechem o menu.
   const impedirPropagacaoPainel = (event) => {
     event.stopPropagation();
   };
@@ -40,12 +46,20 @@ export default function Header({
         />
         <div className="cabecalho-texto">
           <h1>Câmara Municipal de Buriti do Codô</h1>
-          <p id="subtitulo-camara">Trabalhando junto com a população por uma cidade melhor</p>
+          <p id="subtitulo-camara">
+            Trabalhando junto com a população por uma cidade melhor
+          </p>
         </div>
       </div>
 
+      {/* Painel de acessibilidade: alterna Modo Escuro, tamanho da fonte e restaura padrão. */}
       <div className="config-container" ref={containerRef}>
-        <button type="button" id="btn-config" className="btn-config" onClick={alternarPainel}>
+        <button
+          type="button"
+          id="btn-config"
+          className="btn-config"
+          onClick={alternarPainel}
+        >
           Configurações
         </button>
 
@@ -56,7 +70,12 @@ export default function Header({
         >
           <div className="item-config">
             <span>Tema:</span>
-            <button type="button" id="btn-tema" className="btn-acao" onClick={onAlternarTema}>
+            <button
+              type="button"
+              id="btn-tema"
+              className="btn-acao"
+              onClick={onAlternarTema}
+            >
               {temaEscuro ? 'Modo Claro' : 'Modo Escuro'}
             </button>
           </div>

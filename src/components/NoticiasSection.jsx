@@ -1,3 +1,4 @@
+// Mural de Notícias: busca matérias em /data/noticias.json e persiste a pesquisa no sessionStorage.
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { buscarNoticias } from '../services/api.js';
@@ -6,10 +7,14 @@ import StatusCarregamento from './StatusCarregamento.jsx';
 
 export default function NoticiasSection() {
   const [noticias, setNoticias] = useState([]);
-  const [termoBusca, setTermoBusca] = useState(() => obterSessao('termoBuscaNoticia', ''));
+  // Inicializa o campo de busca recuperando o último termo digitado nesta aba (sessionStorage).
+  const [termoBusca, setTermoBusca] = useState(() =>
+    obterSessao('termoBuscaNoticia', '')
+  );
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
 
+  // Busca as notícias via Fetch API na montagem e garante estados de loading e erro.
   useEffect(() => {
     const controller = new AbortController();
     setCarregando(true);
@@ -28,12 +33,14 @@ export default function NoticiasSection() {
     return () => controller.abort();
   }, []);
 
+  // Atualiza o termo de busca no estado React e salva no sessionStorage em tempo real.
   const handleBuscaChange = (event) => {
     const novoTermo = event.target.value;
     setTermoBusca(novoTermo);
     salvarSessao('termoBuscaNoticia', novoTermo.toLowerCase().trim());
   };
 
+  // Filtra as notícias comparando título, resumo e categoria com o termo pesquisado.
   const termoLimpo = termoBusca.toLowerCase().trim();
   const noticiasFiltradas = noticias.filter((item) => {
     if (!termoLimpo) return true;
@@ -45,9 +52,9 @@ export default function NoticiasSection() {
     <section id="noticias">
       <h2>Notícias</h2>
       <p className="descricao-secao">
-        Acompanhe as ações, votações, visitas técnicas e audiências públicas realizadas pela Câmara
-        Municipal. Você pode pesquisar por palavras-chave e clicar em <strong>Ler mais</strong> para
-        abrir a matéria completa sem recarregar a página.
+        Acompanhe as ações, votações, visitas técnicas e audiências públicas realizadas
+        pela Câmara Municipal. Você pode pesquisar por palavras-chave e clicar em{' '}
+        <strong>Ler mais</strong> para abrir a matéria completa sem recarregar a página.
       </p>
       <div className="barra-filtros">
         <input
@@ -72,13 +79,17 @@ export default function NoticiasSection() {
             {noticiasFiltradas.map((noticia) => (
               <li key={noticia.id}>
                 <h3>
+                  {/* Link SPA que abre a matéria completa na rota dinâmica /noticias/:id. */}
                   <Link to={`/noticias/${noticia.id}`}>{noticia.titulo}</Link>
                 </h3>
                 <p>{noticia.resumo}</p>
                 <p className="data-noticia">
                   <time dateTime={noticia.iso}>{noticia.data}</time> {noticia.cat}
                 </p>
-                <Link className="btn-link btn-ler-noticia" to={`/noticias/${noticia.id}`}>
+                <Link
+                  className="btn-link btn-ler-noticia"
+                  to={`/noticias/${noticia.id}`}
+                >
                   Ler mais
                 </Link>
               </li>
